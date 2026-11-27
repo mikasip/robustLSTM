@@ -1,6 +1,6 @@
-# robLSTM
+# robustLSTM
 
-Scripts for experiments on robust time-series forecasting and outlier detection. The neural-network models are provided by the separate [robDeepTS R package](https://github.com/mikasip/robDeepTS); this repository contains experiment scripts and synthetic benchmark data rather than the package itself.
+Scripts for experiments on robust time-series forecasting and outlier detection. The neural-network models are provided by the separate [robDeepTS R package](https://github.com/mikasip/robDeepTS); this repository contains experiment scripts and synthetic benchmark data rather than the package itself. The version 0.1.0 of package robDeepTS was used in the analysis.
 
 ## Repository contents
 
@@ -18,14 +18,11 @@ Scripts for experiments on robust time-series forecasting and outlier detection.
   contamination setting. [`simulations/collect_gefcom2012_csc.R`](simulations/collect_gefcom2012_csc.R)
   collects those runs and prints LaTeX summary tables.
 - [`gefcom2012_outliers.R`](gefcom2012_outliers.R) implements contextual
-  outlier generation. [`gefcom2012_contextual_tsclean.R`](gefcom2012_contextual_tsclean.R)
-  investigates how `forecast::tsclean` handles contextual and global outliers.
+  outlier generation.
 - [`computation_times.R`](computation_times.R) measures selected model
   runtimes; [`utils.R`](utils.R) contains helpers for running model fits in
   separate R sessions.
-- [`seasonal_methods.R`](seasonal_methods.R) and [`figures.R`](figures.R)
-  contain supplementary analysis and plotting code. Some supplementary code
-  depends on objects or scripts from an earlier workflow and may need adaptation.
+- [`figures.R`](figures.R) contains supplementary plotting code.
 
 ## Data
 
@@ -80,14 +77,6 @@ It creates a result file per run. It currently has project-specific HPC
 library and source paths; adapt them for your environment. The collector also
 has an absolute `results_dir` that must be changed to the local result
 directory before running it.
-
-The standalone cleaning experiment can be run from the repository root:
-
-```sh
-Rscript gefcom2012_contextual_tsclean.R
-```
-
-An optional output prefix writes CSV summaries and a plot; without it the summaries are printed to the console.
 
 ## Generated results
 
